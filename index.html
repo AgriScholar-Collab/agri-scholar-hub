@@ -145,7 +145,7 @@
     const WHATSAPP_NUMBER = "918985775365";
     const DEFAULT_MESSAGE = "Hello AgriScholar Hub, I would like to enquire about your services.";
     function waUrl(message){
-      if(!/^\\d{10,15}$/.test(WHATSAPP_NUMBER) || WHATSAPP_NUMBER.includes("X")){
+      if(!/^\d{10,15}$/.test(WHATSAPP_NUMBER) || WHATSAPP_NUMBER.includes("X")){
         alert("Please add your WhatsApp number in the website file first. See the WHATSAPP_NUMBER setting near the bottom of index.html.");
         return "#contact";
       }
