@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AgriScholar Hub offers agricultural academic resources, research documentation support, and AgriTech project services.">
+  <meta name="theme-color" content="#14532d">
+  <title>AgriScholar Hub | Agriculture • Research • Innovation • Education</title>
+  <style>
+    :root{--green:#14532d;--green2:#1f7a45;--lime:#b7d98b;--ink:#173326;--muted:#617268;--paper:#f6faf5;--white:#fff;--line:#e2ebe2;--gold:#d4a84f}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:var(--white);line-height:1.6}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+    .topbar{background:var(--green);color:#eaf5e9;font-size:13px;padding:8px 0}.topbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    header{position:sticky;top:0;background:#ffffffed;backdrop-filter:blur(12px);z-index:10;border-bottom:1px solid var(--line)}
+    nav{display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;color:var(--green);font-size:19px;letter-spacing:-.4px}
+    .logo{width:43px;height:43px;border-radius:14px;background:var(--green);display:grid;place-items:center;color:white;font-size:23px;box-shadow:0 5px 14px #14532d2b}
+    .navlinks{display:flex;align-items:center;gap:23px;font-size:14px;font-weight:650;color:#3c5748}.navlinks a:hover{color:var(--green2)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:10px;background:var(--green);color:white;font-weight:750;font-size:14px;border:1px solid var(--green);transition:.2s}
+    .btn:hover{background:var(--green2);transform:translateY(-1px)}.btn.light{background:white;color:var(--green);border-color:#cbdcca}.btn.small{padding:9px 14px}
+    .menu{display:none;background:none;border:0;font-size:25px;color:var(--green)}
+    .hero{background:radial-gradient(circle at 85% 15%,#dceecf 0,transparent 28%),linear-gradient(120deg,#f4faf0,#fff 60%);padding:82px 0 72px;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:45px}
+    .eyebrow{display:inline-flex;gap:8px;align-items:center;background:#e6f2df;color:var(--green);padding:7px 12px;border-radius:30px;font-size:12px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+    h1{font-size:clamp(39px,5vw,62px);line-height:1.08;letter-spacing:-2px;margin:19px 0;color:#123d27}
+    h1 span{color:var(--green2)}.hero p{font-size:18px;color:var(--muted);max-width:610px;margin:0 0 27px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap}.trust{display:flex;gap:20px;flex-wrap:wrap;margin-top:29px;color:#52685a;font-size:13px;font-weight:650}
+    .hero-art{min-height:365px;border-radius:28px;background:linear-gradient(145deg,#174f30,#0d3822);position:relative;display:grid;place-items:center;overflow:hidden;box-shadow:0 25px 60px #174f302b}
+    .hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #ffffff24;border-radius:50%;width:330px;height:330px}.hero-art:after{width:440px;height:440px}
+    .art-icon{font-size:112px;z-index:1;filter:drop-shadow(0 12px 14px #0005)}.art-label{position:absolute;bottom:27px;color:#e7f4e7;letter-spacing:2px;font-size:12px;font-weight:800}
+    section{padding:76px 0}.soft{background:var(--paper)}.section-head{text-align:center;max-width:690px;margin:0 auto 38px}.kicker{color:var(--green2);font-size:12px;font-weight:850;text-transform:uppercase;letter-spacing:1.4px}
+    h2{font-size:clamp(29px,3.5vw,40px);line-height:1.15;letter-spacing:-1px;color:#173d29;margin:10px 0 12px}.section-head p{color:var(--muted);margin:0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:24px;box-shadow:0 7px 24px #163c2010}
+    .card-icon{width:47px;height:47px;border-radius:13px;background:#eaf4e5;display:grid;place-items:center;font-size:23px;margin-bottom:16px}
+    h3{margin:0 0 8px;font-size:18px;color:#1a422d}.card p{margin:0;color:var(--muted);font-size:14px}.card ul{padding-left:19px;color:#53695a;font-size:14px;margin:13px 0 0}
+    .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:45px;align-items:center}.about-panel{background:#eaf4e5;border-radius:24px;padding:34px;min-height:280px;display:flex;flex-direction:column;justify-content:center}
+    .about-panel strong{font-size:30px;color:var(--green);line-height:1.2}.about-copy p{color:var(--muted)}
+    .price{font-size:27px;font-weight:850;color:var(--green);margin:12px 0}.price small{font-size:12px;color:var(--muted);font-weight:500}
+    .price-card{display:flex;flex-direction:column}.price-card .btn{margin-top:auto;align-self:flex-start}
+    .note{font-size:12px;color:var(--muted);margin-top:20px;text-align:center}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.step{border-top:3px solid var(--lime);padding:18px 16px;background:white;border-radius:0 0 14px 14px}.num{font-size:12px;color:var(--green2);font-weight:900;letter-spacing:1px}
+    .cta{background:linear-gradient(120deg,#14532d,#1f7a45);color:white;border-radius:25px;padding:43px;display:flex;justify-content:space-between;align-items:center;gap:25px}.cta h2{color:white;margin-top:0}.cta p{color:#e0efe2;margin-bottom:0}
+    .faq{max-width:800px;margin:auto}.faq details{padding:17px 0;border-bottom:1px solid var(--line)}.faq summary{font-weight:750;cursor:pointer;color:#244b34}.faq p{color:var(--muted);margin-bottom:0}
+    footer{background:#102e1d;color:#d9e9dc;padding:43px 0 20px}.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px}.footer-brand{font-size:20px;font-weight:850}.footer-grid p,.footer-grid a{font-size:13px;color:#c0d3c4}.footer-grid a{display:block;margin:7px 0}.copyright{border-top:1px solid #ffffff20;margin-top:28px;padding-top:17px;font-size:12px;color:#b5cabb}
+    .wa-float{position:fixed;right:20px;bottom:20px;z-index:20;background:#168b4b;color:white;border-radius:50px;padding:13px 18px;font-weight:800;box-shadow:0 8px 25px #0003;font-size:14px}
+    @media(max-width:850px){.navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:white;padding:18px 5%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu{display:block}.nav-cta{display:none}.hero-grid,.about-grid{grid-template-columns:1fr}.hero{padding:58px 0}.hero-art{min-height:260px}.grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){section{padding:58px 0}.grid,.steps,.footer-grid{grid-template-columns:1fr}.cta{padding:29px;align-items:flex-start;flex-direction:column}.hero p{font-size:16px}.trust{gap:10px}.topbar .wrap{justify-content:center;text-align:center}}
+  </style>
+</head>
+<body>
+  <!-- IMPORTANT: Replace the WhatsApp placeholder in the script below with your number, including country code, digits only. -->
+  <div class="topbar"><div class="wrap"><span>Agriculture • Research • Innovation • Education</span><span>Academic and technical support for the agriculture community</span></div></div>
+  <header><div class="wrap"><nav>
+    <a class="brand" href="#home"><span class="logo">🌱</span><span>AgriScholar Hub</span></a>
+    <button class="menu" aria-label="Open menu" onclick="document.querySelector('.navlinks').classList.toggle('open')">☰</button>
+    <div class="navlinks">
+      <a href="#services">Services</a><a href="#about">About</a><a href="#pricing">Pricing</a><a href="#process">How it works</a><a href="#contact">Contact</a>
+    </div>
+    <a class="btn small nav-cta wa-link" href="#contact">Enquire on WhatsApp</a>
+  </nav></div></header>
+
+  <main>
+    <section class="hero" id="home"><div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">🌿 Your partner in agricultural learning</span>
+        <h1>Grow your knowledge.<br><span>Shape the future</span> of agriculture.</h1>
+        <p>Practical academic resources, research documentation support and AgriTech project assistance — brought together for students, scholars, educators and agriculture professionals.</p>
+        <div class="actions"><a class="btn wa-link" href="#contact">Discuss your requirement ↗</a><a class="btn light" href="#services">Explore services</a></div>
+        <div class="trust"><span>✓ Agriculture-focused</span><span>✓ Clear pricing</span><span>✓ Personal support</span></div>
+      </div>
+      <div class="hero-art" aria-label="Agriculture and education themed graphic"><div class="art-icon">🌱🎓</div><div class="art-label">KNOWLEDGE • RESEARCH • INNOVATION</div></div>
+    </div></section>
+
+    <section id="services"><div class="wrap">
+      <div class="section-head"><div class="kicker">What we offer</div><h2>Services designed for the agriculture community</h2><p>Choose a service and tell us what you need. We will confirm the scope, timeline and final quotation before starting.</p></div>
+      <div class="grid">
+        <article class="card"><div class="card-icon">📚</div><h3>Agricultural Academic Services</h3><p>Learning resources and presentation support for agriculture-related courses.</p><ul><li>Subject notes and MCQ sets</li><li>Lab manuals and practical formats</li><li>Question banks and presentations</li></ul></article>
+        <article class="card"><div class="card-icon">🔬</div><h3>Research Documentation</h3><p>Formatting and editorial assistance to help present research clearly.</p><ul><li>Thesis and dissertation formatting</li><li>Proofreading and language editing</li><li>Reference and citation formatting</li></ul></article>
+        <article class="card"><div class="card-icon">⚙️</div><h3>Agricultural Engineering</h3><p>Technical documentation support across agricultural engineering topics.</p><ul><li>Farm machinery documentation</li><li>Irrigation and soil-water reports</li><li>Equipment project documentation</li></ul></article>
+        <article class="card"><div class="card-icon">🛰️</div><h3>AgriTech Project Support</h3><p>Structured support for emerging digital and smart-farming concepts.</p><ul><li>Precision agriculture presentations</li><li>GIS and remote-sensing reports</li><li>IoT and AI agriculture documentation</li></ul></article>
+        <article class="card"><div class="card-icon">📖</div><h3>Digital Study Materials</h3><p>Downloadable learning resources for independent study and revision.</p><ul><li>Agricultural e-books and notes</li><li>Exam-preparation MCQ PDFs</li><li>Templates and study planners</li></ul></article>
+        <article class="card"><div class="card-icon">📊</div><h3>Data & Presentation Support</h3><p>Make academic and project information easier to understand.</p><ul><li>Charts and tables</li><li>Research presentation design</li><li>Project report layout</li></ul></article>
+      </div>
+    </div></section>
+
+    <section class="soft" id="about"><div class="wrap about-grid">
+      <div class="about-panel"><div class="kicker">Our purpose</div><strong>Knowledge that helps agriculture move forward.</strong><p>AgriScholar Hub</p></div>
+      <div class="about-copy"><div class="kicker">About AgriScholar Hub</div><h2>A focused hub for learning, research and agricultural innovation.</h2>
+        <p>AgriScholar Hub is an independent academic and professional support initiative built around agriculture and allied disciplines. We aim to make useful learning resources and document-support services easier to access.</p>
+        <p>Whether you are preparing study material, organizing a research document or developing an AgriTech project concept, share your requirement and we will discuss a suitable scope.</p>
+        <a class="btn wa-link" href="#contact">Talk to us</a>
+      </div>
+    </div></section>
+
+    <section id="pricing"><div class="wrap">
+      <div class="section-head"><div class="kicker">Indicative pricing</div><h2>Simple starting prices</h2><p>Final pricing depends on length, complexity, urgency and the amount of source material provided.</p></div>
+      <div class="grid">
+        <article class="card price-card"><h3>Document Formatting</h3><p>Basic formatting for academic documents and reports.</p><div class="price">From ₹500 <small>/ document</small></div><a class="btn small wa-service" data-service="Document formatting" href="#contact">Request a quote</a></article>
+        <article class="card price-card"><h3>Proofreading</h3><p>Language, grammar and clarity review of supplied text.</p><div class="price">From ₹500 <small>/ assignment</small></div><a class="btn small wa-service" data-service="Proofreading" href="#contact">Request a quote</a></article>
+        <article class="card price-card"><h3>PowerPoint Presentation</h3><p>Organized, visually clear academic or project slides.</p><div class="price">From ₹300 <small>/ presentation</small></div><a class="btn small wa-service" data-service="PowerPoint presentation" href="#contact">Request a quote</a></article>
+        <article class="card price-card"><h3>Lab Manual Support</h3><p>Experiment write-ups and structured practical formats.</p><div class="price">From ₹300 <small>/ experiment</small></div><a class="btn small wa-service" data-service="Lab manual support" href="#contact">Request a quote</a></article>
+        <article class="card price-card"><h3>Project Report Support</h3><p>Formatting, charts and technical document organization.</p><div class="price">From ₹500 <small>/ report</small></div><a class="btn small wa-service" data-service="Project report support" href="#contact">Request a quote</a></article>
+        <article class="card price-card"><h3>Study Material PDFs</h3><p>Selected downloadable notes and practice resources.</p><div class="price">Price varies <small>/ resource</small></div><a class="btn small wa-service" data-service="Digital study materials" href="#contact">Ask for catalogue</a></article>
+      </div>
+      <p class="note">All prices are introductory estimates in INR, not guaranteed final quotes. Confirm scope and price in writing before payment.</p>
+    </div></section>
+
+    <section class="soft" id="process"><div class="wrap">
+      <div class="section-head"><div class="kicker">Easy ordering</div><h2>How the process works</h2><p>Every order begins with a clear discussion of your requirements.</p></div>
+      <div class="steps">
+        <div class="step"><div class="num">STEP 01</div><h3>Send an enquiry</h3><p>Message us on WhatsApp with the service you need.</p></div>
+        <div class="step"><div class="num">STEP 02</div><h3>Share details</h3><p>Explain the scope, deadline, format and reference files.</p></div>
+        <div class="step"><div class="num">STEP 03</div><h3>Approve the quote</h3><p>We confirm availability, price, deliverables and timeline.</p></div>
+        <div class="step"><div class="num">STEP 04</div><h3>Receive your work</h3><p>We deliver the agreed files and handle any included revisions.</p></div>
+      </div>
+    </div></section>
+
+    <section id="contact"><div class="wrap"><div class="cta">
+      <div><div class="kicker" style="color:#c9e6b4">Let's work together</div><h2>Have an agriculture or research project in mind?</h2><p>Send your requirement on WhatsApp. We will get back to you with the next steps.</p></div>
+      <a class="btn light wa-link" href="#contact">Start a WhatsApp enquiry ↗</a>
+    </div></div></section>
+
+    <section><div class="wrap"><div class="section-head"><div class="kicker">Good to know</div><h2>Frequently asked questions</h2></div>
+      <div class="faq">
+        <details><summary>Do you accept custom academic requirements?</summary><p>Yes. Send the topic, expected format, page or slide count and deadline. We will review the scope and confirm whether we can take it up.</p></details>
+        <details><summary>How do I receive a price?</summary><p>Use the WhatsApp enquiry link and share your requirements. A final quotation will be provided before work begins.</p></details>
+        <details><summary>Can I request revisions?</summary><p>The number and scope of revisions will be specified in the quotation before the order is confirmed.</p></details>
+        <details><summary>Do you provide original research or guarantee exam results?</summary><p>No. We provide learning and documentation support, not guaranteed academic outcomes. Students and researchers remain responsible for their own analysis, conclusions and submitted work.</p></details>
+      </div>
+    </div></section>
+  </main>
+
+  <footer><div class="wrap">
+    <div class="footer-grid">
+      <div><div class="footer-brand">🌱 AgriScholar Hub</div><p>Empowering Agricultural Knowledge Through Innovation.</p><p>Agriculture • Research • Innovation • Education</p></div>
+      <div><strong>Explore</strong><a href="#services">Our services</a><a href="#about">About us</a><a href="#pricing">Pricing</a><a href="#process">How it works</a></div>
+      <div><strong>Contact</strong><a class="wa-link" href="#contact">WhatsApp enquiries</a><a href="#contact">Custom service requests</a><p>Serving customers online.</p></div>
+    </div>
+    <div class="copyright">© <span id="year"></span> AgriScholar Hub. All rights reserved. Prices and services are subject to confirmation.</div>
+  </div></footer>
+  <a class="wa-float wa-link" href="#contact" aria-label="WhatsApp AgriScholar Hub">☏ WhatsApp</a>
+  <script>
+    // IMPORTANT: Replace this value with your WhatsApp number in international format, digits only.
+    // Example for India: 91 followed by the 10-digit mobile number. Do not include +, spaces or hyphens.
+    const WHATSAPP_NUMBER = "91XXXXXXXXXX";
+    const DEFAULT_MESSAGE = "Hello AgriScholar Hub, I would like to enquire about your services.";
+    function waUrl(message){
+      if(!/^\\d{10,15}$/.test(WHATSAPP_NUMBER) || WHATSAPP_NUMBER.includes("X")){
+        alert("Please add your WhatsApp number in the website file first. See the WHATSAPP_NUMBER setting near the bottom of index.html.");
+        return "#contact";
+      }
+      return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+    }
+    document.querySelectorAll(".wa-link").forEach(el=>el.addEventListener("click",e=>{
+      const url=waUrl(DEFAULT_MESSAGE); if(url!=="#contact"){e.preventDefault();window.open(url,"_blank","noopener");}
+    }));
+    document.querySelectorAll(".wa-service").forEach(el=>el.addEventListener("click",e=>{
+      const url=waUrl("Hello AgriScholar Hub, I am interested in: "+el.dataset.service+". Please share the details and quotation.");
+      if(url!=="#contact"){e.preventDefault();window.open(url,"_blank","noopener");}
+    }));
+    document.getElementById("year").textContent=new Date().getFullYear();
+  </script>
+</body>
+</html>
