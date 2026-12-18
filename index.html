@@ -45,6 +45,25 @@
     .wa-float{position:fixed;right:20px;bottom:20px;z-index:20;background:#168b4b;color:white;border-radius:50px;padding:13px 18px;font-weight:800;box-shadow:0 8px 25px #0003;font-size:14px}
     @media(max-width:850px){.navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:white;padding:18px 5%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu{display:block}.nav-cta{display:none}.hero-grid,.about-grid{grid-template-columns:1fr}.hero{padding:58px 0}.hero-art{min-height:260px}.grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:560px){section{padding:58px 0}.grid,.steps,.footer-grid{grid-template-columns:1fr}.cta{padding:29px;align-items:flex-start;flex-direction:column}.hero p{font-size:16px}.trust{gap:10px}.topbar .wrap{justify-content:center;text-align:center}}
+
+    /* Login dialog */
+    #loginOpenBtn{white-space:nowrap;cursor:pointer}
+    .login-modal{display:none;position:fixed;inset:0;z-index:1000;align-items:center;justify-content:center;padding:18px}
+    .login-modal.open{display:flex}.login-backdrop{position:absolute;inset:0;background:#071b10b8;backdrop-filter:blur(4px)}
+    .login-dialog{position:relative;width:min(100%,440px);max-height:92vh;overflow:auto;background:#fff;border-radius:22px;padding:30px;box-shadow:0 24px 80px #0004;text-align:center}
+    .login-close{position:absolute;right:16px;top:10px;border:0;background:transparent;font-size:29px;color:#617268;cursor:pointer}
+    .login-mark{width:54px;height:54px;border-radius:17px;background:#eaf4e5;display:grid;place-items:center;font-size:27px;margin:0 auto 12px}
+    .login-dialog h2{font-size:25px;margin:0 0 5px}.login-subtitle{color:#617268;margin:0 0 22px;font-size:14px}
+    .login-google{width:100%;height:48px;border:1px solid #d8e1d9;background:#fff;border-radius:10px;font-weight:750;color:#263b2e;cursor:pointer;font-size:14px}
+    .google-g{font-weight:900;font-size:18px;color:#4285f4;margin-right:10px}
+    .login-divider{display:flex;align-items:center;gap:12px;color:#87948b;font-size:11px;font-weight:800;margin:18px 0}.login-divider:before,.login-divider:after{content:"";height:1px;background:#e2ebe2;flex:1}
+    .login-label{display:block;text-align:left;font-size:13px;font-weight:750;color:#355342;margin:12px 0 7px}
+    .phone-row{display:flex;gap:8px}.phone-row input{min-width:0;flex:1;border:1px solid #cfdacf;border-radius:9px;padding:12px;font:inherit;font-size:14px}
+    .phone-row button{border:0;border-radius:9px;background:#14532d;color:#fff;padding:0 15px;font-weight:750;cursor:pointer}.phone-row button:disabled,.login-google:disabled{opacity:.55;cursor:wait}
+    .login-status{min-height:36px;color:#617268;font-size:12px;margin:14px 0 4px}.login-status.error{color:#b42318}.login-status.success{color:#167044}
+    .login-footnote{font-size:11px;color:#87948b;margin:18px 0 0}.signed-in-panel{background:#f2f8ef;border-radius:12px;padding:12px;margin-top:12px;font-size:13px}
+    .login-secondary{border:1px solid #cbdcca;background:#fff;color:#14532d;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}
+    @media(max-width:850px){#loginOpenBtn{margin-left:auto}.login-dialog{padding:25px 20px}}
   </style>
 </head>
 <body>
@@ -57,6 +76,7 @@
       <a href="#services">Services</a><a href="#about">About</a><a href="#pricing">Pricing</a><a href="#process">How it works</a><a href="#contact">Contact</a>
     </div>
     <a class="btn small nav-cta wa-link" href="#contact">Enquire on WhatsApp</a>
+    <button class="btn small" id="loginOpenBtn" type="button" style="cursor:pointer">Login / Sign Up</button>
   </nav></div></header>
 
   <main>
@@ -130,6 +150,31 @@
     </div></section>
   </main>
 
+  <!-- Student login: Google account or mobile OTP -->
+  <div id="loginModal" class="login-modal" aria-hidden="true">
+    <div class="login-backdrop" data-close-login></div>
+    <section class="login-dialog" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <button class="login-close" type="button" aria-label="Close login" data-close-login>×</button>
+      <div class="login-mark">🌱</div>
+      <h2 id="loginTitle">Welcome to AgriScholar Hub</h2>
+      <p class="login-subtitle">Sign in to access your student account.</p>
+      <button class="login-google" id="googleLoginBtn" type="button"><span class="google-g">G</span> Continue with Google</button>
+      <div class="login-divider"><span>OR</span></div>
+      <label class="login-label" for="phoneNumber">Mobile number</label>
+      <div class="phone-row"><input id="phoneNumber" type="tel" inputmode="tel" placeholder="+91 9876543210" autocomplete="tel"><button id="sendOtpBtn" type="button">Send OTP</button></div>
+      <div id="otpSection" hidden>
+        <label class="login-label" for="otpCode">Enter 6-digit OTP</label>
+        <div class="phone-row"><input id="otpCode" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit code" autocomplete="one-time-code"><button id="verifyOtpBtn" type="button">Verify</button></div>
+      </div>
+      <div id="recaptcha-container"></div>
+      <p id="loginStatus" class="login-status" role="status" aria-live="polite">New students can create an account by signing in for the first time.</p>
+      <div id="signedInPanel" class="signed-in-panel" hidden>
+        <p id="signedInText"></p><button id="signOutBtn" class="login-secondary" type="button">Sign out</button>
+      </div>
+      <p class="login-footnote">By continuing, you agree to use this platform for learning and academic practice.</p>
+    </section>
+  </div>
+
   <footer><div class="wrap">
     <div class="footer-grid">
       <div><div class="footer-brand">🌱 AgriScholar Hub</div><p>Empowering Agricultural Knowledge Through Innovation.</p><p>Agriculture • Research • Innovation • Education</p></div>
@@ -139,6 +184,87 @@
     <div class="copyright">© <span id="year"></span> AgriScholar Hub. All rights reserved. Prices and services are subject to confirmation.</div>
   </div></footer>
   <a class="wa-float wa-link" href="#contact" aria-label="WhatsApp AgriScholar Hub">☏ WhatsApp</a>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script>
+    // Firebase web configuration for the AgriScholar Hub project.
+    const firebaseConfig = {
+      apiKey: "AIzaSyDEGBH8sJKrPuC9ra5fC_hfjVDZUJCz2aq4",
+      authDomain: "agrischolar-hub.firebaseapp.com",
+      projectId: "agrischolar-hub",
+      storageBucket: "agrischolar-hub.firebasestorage.app",
+      messagingSenderId: "666011692748",
+      appId: "1:666011692748:web:acaeb58bd7826b2449c69"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const loginModal = document.getElementById('loginModal');
+    const loginStatus = document.getElementById('loginStatus');
+    const loginOpenBtn = document.getElementById('loginOpenBtn');
+    const setLoginStatus = (message, type='') => { loginStatus.textContent=message; loginStatus.className='login-status '+type; };
+    const openLogin = () => { loginModal.classList.add('open'); loginModal.setAttribute('aria-hidden','false'); };
+    const closeLogin = () => { loginModal.classList.remove('open'); loginModal.setAttribute('aria-hidden','true'); };
+    loginOpenBtn.addEventListener('click',openLogin);
+    document.querySelectorAll('[data-close-login]').forEach(el=>el.addEventListener('click',closeLogin));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLogin();});
+
+    document.getElementById('googleLoginBtn').addEventListener('click',async()=>{
+      const btn=document.getElementById('googleLoginBtn'); btn.disabled=true; setLoginStatus('Opening Google sign-in…');
+      try {
+        const provider=new firebase.auth.GoogleAuthProvider();
+        await auth.signInWithPopup(provider);
+      } catch(error) {
+        console.error(error); setLoginStatus(authErrorMessage(error),'error');
+      } finally { btn.disabled=false; }
+    });
+
+    let confirmationResult=null;
+    document.getElementById('sendOtpBtn').addEventListener('click',async()=>{
+      const phone=document.getElementById('phoneNumber').value.trim();
+      if(!/^\+[1-9]\d{7,14}$/.test(phone)){setLoginStatus('Enter the number in international format, e.g. +919876543210.','error');return;}
+      const btn=document.getElementById('sendOtpBtn'); btn.disabled=true; setLoginStatus('Sending OTP…');
+      try {
+        if(!window.recaptchaVerifier){window.recaptchaVerifier=new firebase.auth.RecaptchaVerifier('recaptcha-container',{size:'invisible'});}
+        confirmationResult=await auth.signInWithPhoneNumber(phone,window.recaptchaVerifier);
+        document.getElementById('otpSection').hidden=false;
+        setLoginStatus('OTP sent. Please check your phone.','success');
+      } catch(error) {
+        console.error(error); setLoginStatus(authErrorMessage(error),'error');
+        if(window.recaptchaVerifier){try{window.recaptchaVerifier.clear();}catch(e){} window.recaptchaVerifier=null;}
+      } finally {btn.disabled=false;}
+    });
+
+    document.getElementById('verifyOtpBtn').addEventListener('click',async()=>{
+      const code=document.getElementById('otpCode').value.trim();
+      if(!confirmationResult){setLoginStatus('Please request an OTP first.','error');return;}
+      if(!/^\d{6}$/.test(code)){setLoginStatus('Enter the 6-digit OTP.','error');return;}
+      const btn=document.getElementById('verifyOtpBtn');btn.disabled=true;setLoginStatus('Verifying OTP…');
+      try {await confirmationResult.confirm(code);}
+      catch(error){console.error(error);setLoginStatus(authErrorMessage(error),'error');}
+      finally{btn.disabled=false;}
+    });
+
+    document.getElementById('signOutBtn').addEventListener('click',async()=>{try{await auth.signOut();setLoginStatus('You have signed out.');}catch(error){setLoginStatus(authErrorMessage(error),'error');}});
+    auth.onAuthStateChanged(user=>{
+      const signedIn=!!user;
+      document.getElementById('signedInPanel').hidden=!signedIn;
+      document.getElementById('signedInText').textContent=signedIn?'Signed in as '+(user.displayName||user.email||user.phoneNumber||'AgriScholar Hub student'):'';
+      loginOpenBtn.textContent=signedIn?'My Account':'Login / Sign Up';
+      if(signedIn){setLoginStatus('Login successful. Your student account is active.','success');document.getElementById('otpSection').hidden=true;}
+    });
+    function authErrorMessage(error){
+      const messages={
+        'auth/unauthorized-domain':'This website domain is not authorized in Firebase Authentication settings.',
+        'auth/popup-closed-by-user':'Google sign-in was closed before completion.',
+        'auth/popup-blocked':'Your browser blocked the sign-in popup. Allow popups and try again.',
+        'auth/invalid-phone-number':'The mobile number is invalid. Include the country code, e.g. +91.',
+        'auth/too-many-requests':'Too many attempts. Please wait and try again later.',
+        'auth/quota-exceeded':'Firebase SMS quota has been reached. Try again later or check your Firebase billing/SMS quota.',
+        'auth/captcha-check-failed':'reCAPTCHA verification failed. Refresh the page and try again.'
+      };
+      return messages[error.code]||('Sign-in could not be completed: '+(error.message||'Please try again.'));
+    }
+  </script>
   <script>
     // IMPORTANT: Replace this value with your WhatsApp number in international format, digits only.
     // Example for India: 91 followed by the 10-digit mobile number. Do not include +, spaces or hyphens.
