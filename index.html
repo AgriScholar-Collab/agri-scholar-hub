@@ -191,8 +191,8 @@
         <form id="studentRegistrationForm" class="student-form">
           <div class="student-field full"><label for="studentName">Full name</label><input id="studentName" required maxlength="100"></div>
           <div class="student-field full"><label for="collegeName">College / Institution</label><input id="collegeName" required maxlength="150" placeholder="Enter your college name"></div>
-          <div class="student-field"><label for="courseName">Course</label><select id="courseName" required><option value="">Select course</option><option>B.Tech Agricultural Engineering</option><option>M.Tech Agricultural Engineering</option><option>Ph.D. Agricultural Engineering</option><option>B.Sc. Agriculture</option><option>M.Sc. Agriculture</option><option>Other Agriculture-related course</option></select></div>
-          <div class="student-field"><label for="academicYear">Academic year</label><select id="academicYear" required><option value="">Select year</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option><option>Postgraduate</option><option>Research Scholar</option><option>Other</option></select></div>
+          <div class="student-field"><label for="courseName">Course</label><select id="courseName" required><option value="">Select course</option><option value="B.Tech Agricultural Engineering">B.Tech Agricultural Engineering</option><option value="M.Tech Agricultural Engineering">M.Tech Agricultural Engineering</option><option value="Ph.D. Agricultural Engineering">Ph.D. Agricultural Engineering</option></select></div>
+          <div class="student-field" id="academicYearField"><label for="academicYear" id="academicYearLabel">Academic year</label><select id="academicYear" required><option value="">Select year</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option></select></div>
           <div class="student-field full"><label for="preparationInterest">Preparation interest (optional)</label><select id="preparationInterest"><option value="">Select your interest</option><option>Semester examinations</option><option>ASRB NET / ARS</option><option>GATE</option><option>ZAFO</option><option>General agricultural learning</option></select></div>
           <div class="student-field full"><div id="registrationMessage" class="student-message" role="status"></div></div>
           <div class="student-field full"><button class="btn" id="saveProfileBtn" type="submit">Save Profile & Continue</button></div>
@@ -289,25 +289,40 @@
       document.getElementById('studentName').value=data.fullName||user.displayName||'';
       document.getElementById('collegeName').value=data.collegeName||'';
       document.getElementById('courseName').value=data.course||'';
-      document.getElementById('academicYear').value=data.academicYear||'';
+      updateAcademicChoice(data.course || '', data.academicYear || data.department || '');
       document.getElementById('preparationInterest').value=data.preparationInterest||'';
       document.getElementById('registrationMessage').textContent='';
       document.getElementById('saveProfileBtn').textContent=data.collegeName?'Update Profile':'Save Profile & Continue';
       openStudentModal();
     }
+    function updateAcademicChoice(course, selectedValue=''){
+      const label=document.getElementById('academicYearLabel');
+      const select=document.getElementById('academicYear');
+      const isBtech=course==='B.Tech Agricultural Engineering';
+      label.textContent=isBtech?'Academic year':'Department';
+      select.innerHTML=isBtech
+        ? '<option value="">Select year</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option>'
+        : '<option value="">Select department</option><option>Farm Machinery and Power Engineering</option><option>Soil and Water Conservation Engineering</option><option>Processing and Food Engineering</option>';
+      select.value=selectedValue;
+      select.required=true;
+    }
+    document.getElementById('courseName').addEventListener('change',e=>updateAcademicChoice(e.target.value));
     function showDashboard(user,data){
       currentStudent={user,profileData:data};
       document.getElementById('registrationView').hidden=true;document.getElementById('dashboardView').hidden=false;
       document.getElementById('dashboardGreeting').textContent='Welcome, '+(data.fullName||user.displayName||'Student')+'!';
-      document.getElementById('dashboardProfileSummary').textContent=[data.collegeName,data.course,data.academicYear,user.email].filter(Boolean).join(' • ');
+      document.getElementById('dashboardProfileSummary').textContent=[data.collegeName,data.course,data.academicYear||data.department,user.email].filter(Boolean).join(' • ');
       openStudentModal();
     }
     document.getElementById('studentRegistrationForm').addEventListener('submit',async e=>{
       e.preventDefault(); if(!currentStudent?.user) return;
       const btn=document.getElementById('saveProfileBtn'),msg=document.getElementById('registrationMessage');
       const user=currentStudent.user;
-      const profile={fullName:document.getElementById('studentName').value.trim(),email:user.email||'',collegeName:document.getElementById('collegeName').value.trim(),course:document.getElementById('courseName').value,academicYear:document.getElementById('academicYear').value,preparationInterest:document.getElementById('preparationInterest').value,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
-      if(!profile.fullName||!profile.collegeName||!profile.course||!profile.academicYear){msg.textContent='Please complete all required fields.';return;}
+      const selectedCourse=document.getElementById('courseName').value;
+      const selectedChoice=document.getElementById('academicYear').value;
+      const isBtech=selectedCourse==='B.Tech Agricultural Engineering';
+      const profile={fullName:document.getElementById('studentName').value.trim(),email:user.email||'',collegeName:document.getElementById('collegeName').value.trim(),course:selectedCourse,academicYear:isBtech?selectedChoice:'',department:isBtech?'':selectedChoice,preparationInterest:document.getElementById('preparationInterest').value,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+      if(!profile.fullName||!profile.collegeName||!profile.course||!selectedChoice){msg.textContent='Please complete all required fields.';return;}
       btn.disabled=true;msg.textContent='Saving your profile…';
       try {
         const ref=db.collection('users').doc(user.uid); const old=await ref.get();
