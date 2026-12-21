@@ -194,6 +194,7 @@
           <div class="student-field"><label for="courseName">Course</label><select id="courseName" required><option value="">Select course</option><option value="B.Tech Agricultural Engineering">B.Tech</option><option value="M.Tech Agricultural Engineering">M.Tech</option><option value="Ph.D. Agricultural Engineering">Ph.D.</option></select></div>
           <div class="student-field" id="academicYearField"><label for="academicYear" id="academicYearLabel">Academic year</label><select id="academicYear" required><option value="">Select year</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option></select></div>
           <div class="student-field full"><label for="preparationInterest">Preparation interest (optional)</label><select id="preparationInterest"><option value="">Select your interest</option><option>GATE</option><option>ASRB NET / ARS</option><option>ICAR</option></select></div>
+          <div class="student-field full" id="asrbDepartmentField" hidden><label for="asrbDepartmentPreference">ASRB NET / ARS department preference (optional)</label><select id="asrbDepartmentPreference"><option value="All Departments">All Departments</option><option>Farm Machinery and Power Engineering</option><option>Soil and Water Conservation Engineering</option><option>Processing and Food Engineering</option></select><small class="field-hint">Choose a department or keep “All Departments” to include all three supported departments.</small></div>
           <div class="student-field full"><div id="registrationMessage" class="student-message" role="status"></div></div>
           <div class="student-field full"><button class="btn" id="saveProfileBtn" type="submit">Save Profile & Continue</button></div>
         </form>
@@ -201,6 +202,7 @@
       <div id="dashboardView" hidden>
         <div class="login-mark">🌱</div><h2 id="dashboardGreeting">Welcome to AgriScholar Hub</h2><p>Your student account is ready.</p>
         <div class="student-email" id="dashboardProfileSummary"></div>
+        <div id="asrbDashboardPreference" class="student-message" hidden></div>
         <div class="dashboard-links">
           <div class="dashboard-tile"><strong>📚 Free Learning Corner</strong><span>Concepts, formulas, MCQs and solved numericals.</span></div>
           <div class="dashboard-tile"><strong>📝 Mock Test Centre</strong><span>Practice for semester and competitive examinations.</span></div>
@@ -291,6 +293,8 @@
       document.getElementById('courseName').value=data.course||'';
       updateAcademicChoice(data.course || '', data.academicYear || data.department || '');
       document.getElementById('preparationInterest').value=data.preparationInterest||'';
+      document.getElementById('asrbDepartmentPreference').value=data.asrbDepartmentPreference||'All Departments';
+      updateAsrbDepartmentVisibility();
       document.getElementById('registrationMessage').textContent='';
       document.getElementById('saveProfileBtn').textContent=data.collegeName?'Update Profile':'Save Profile & Continue';
       openStudentModal();
@@ -307,11 +311,24 @@
       select.required=true;
     }
     document.getElementById('courseName').addEventListener('change',e=>updateAcademicChoice(e.target.value));
+    function updateAsrbDepartmentVisibility(){
+      const isAsrb=document.getElementById('preparationInterest').value==='ASRB NET / ARS';
+      const field=document.getElementById('asrbDepartmentField');
+      field.hidden=!isAsrb;
+      if(isAsrb && !document.getElementById('asrbDepartmentPreference').value) document.getElementById('asrbDepartmentPreference').value='All Departments';
+    }
+    document.getElementById('preparationInterest').addEventListener('change',updateAsrbDepartmentVisibility);
     function showDashboard(user,data){
       currentStudent={user,profileData:data};
       document.getElementById('registrationView').hidden=true;document.getElementById('dashboardView').hidden=false;
       document.getElementById('dashboardGreeting').textContent='Welcome, '+(data.fullName||user.displayName||'Student')+'!';
       document.getElementById('dashboardProfileSummary').textContent=[data.collegeName,data.course,data.academicYear||data.department,user.email].filter(Boolean).join(' • ');
+      const asrbNote=document.getElementById('asrbDashboardPreference');
+      if(data.preparationInterest==='ASRB NET / ARS'){
+        const choice=data.asrbDepartmentPreference||'All Departments';
+        asrbNote.hidden=false;
+        asrbNote.textContent='ASRB NET / ARS learning preference: '+choice+'. Common exam resources remain included. Department-specific resources will appear here as they are published.';
+      } else {asrbNote.hidden=true;asrbNote.textContent='';}
       openStudentModal();
     }
     document.getElementById('studentRegistrationForm').addEventListener('submit',async e=>{
@@ -321,7 +338,8 @@
       const selectedCourse=document.getElementById('courseName').value;
       const selectedChoice=document.getElementById('academicYear').value;
       const isBtech=selectedCourse==='B.Tech Agricultural Engineering';
-      const profile={fullName:document.getElementById('studentName').value.trim(),email:user.email||'',collegeName:document.getElementById('collegeName').value.trim(),course:selectedCourse,academicYear:isBtech?selectedChoice:'',department:isBtech?'':selectedChoice,preparationInterest:document.getElementById('preparationInterest').value,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+      const selectedInterest=document.getElementById('preparationInterest').value;
+      const profile={fullName:document.getElementById('studentName').value.trim(),email:user.email||'',collegeName:document.getElementById('collegeName').value.trim(),course:selectedCourse,academicYear:isBtech?selectedChoice:'',department:isBtech?'':selectedChoice,preparationInterest:selectedInterest,asrbDepartmentPreference:selectedInterest==='ASRB NET / ARS'?(document.getElementById('asrbDepartmentPreference').value||'All Departments'):'',updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
       if(!profile.fullName||!profile.collegeName||!profile.course||!selectedChoice){msg.textContent='Please complete all required fields.';return;}
       btn.disabled=true;msg.textContent='Saving your profile…';
       try {
