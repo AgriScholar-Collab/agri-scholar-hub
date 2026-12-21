@@ -76,7 +76,12 @@
     .student-message{font-size:13px;color:#b42318;min-height:18px;margin-top:10px}.student-close{float:right;border:0;background:none;font-size:26px;cursor:pointer;color:#617268}
     @media(max-width:560px){.student-form,.dashboard-links{grid-template-columns:1fr}.student-field.full{grid-column:auto}.student-panel{padding:21px}}
 
-  </style>
+  #dashboardView .dashboard-profile-summary,
+#dashboardView .profile-summary,
+#dashboardView .student-profile-summary,
+#dashboardView .student-details,
+#dashboardView .profile-details { display:none !important; }
+</style>
 </head>
 <body>
   <!-- IMPORTANT: Replace the WhatsApp placeholder in the script below with your number, including country code, digits only. -->
@@ -201,7 +206,6 @@
       </div>
       <div id="dashboardView" hidden>
         <div class="login-mark">🌱</div><h2 id="dashboardGreeting">Welcome to AgriScholar Hub</h2><p>Your student account is ready.</p>
-        <div id="asrbDashboardPreference" class="student-message" hidden></div>
         <div class="dashboard-links">
           <div class="dashboard-tile"><strong>📚 Free Learning Corner</strong><span>Concepts, formulas, MCQs and solved numericals.</span></div>
           <div class="dashboard-tile"><strong>📝 Mock Test Centre</strong><span>Practice for semester and competitive examinations.</span></div>
@@ -321,12 +325,6 @@
       currentStudent={user,profileData:data};
       document.getElementById('registrationView').hidden=true;document.getElementById('dashboardView').hidden=false;
       document.getElementById('dashboardGreeting').textContent='Welcome, '+(data.fullName||user.displayName||'Student')+'!';
-      const asrbNote=document.getElementById('asrbDashboardPreference');
-      if(data.preparationInterest==='ASRB NET / ARS'){
-        const choice=data.asrbDepartmentPreference||'All Departments';
-        asrbNote.hidden=false;
-        asrbNote.textContent='ASRB NET / ARS learning preference: '+choice+'. Common exam resources remain included. Department-specific resources will appear here as they are published.';
-      } else {asrbNote.hidden=true;asrbNote.textContent='';}
       openStudentModal();
     }
     document.getElementById('studentRegistrationForm').addEventListener('submit',async e=>{
