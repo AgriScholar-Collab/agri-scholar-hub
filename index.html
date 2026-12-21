@@ -72,7 +72,7 @@
     .student-form{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:18px}.student-field{display:flex;flex-direction:column;gap:6px}.student-field.full{grid-column:1/-1}
     .student-field label{font-size:13px;font-weight:750;color:#355342}.student-field input,.student-field select{width:100%;padding:11px;border:1px solid #cfdacf;border-radius:9px;font:inherit;background:white;color:#173326}
     .student-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.student-actions button{cursor:pointer}.student-email{background:#f3f7f1;padding:10px 12px;border-radius:9px;font-size:13px;overflow-wrap:anywhere}
-    .dashboard-links{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.dashboard-tile{border:1px solid #e2ebe2;border-radius:13px;padding:16px;background:#f9fcf8}.dashboard-tile strong{display:block;color:#14532d;margin-bottom:4px}.dashboard-tile span{font-size:13px;color:#617268}
+    .dashboard-links{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.dashboard-tile{display:block;width:100%;text-align:left;border:1px solid #e2ebe2;border-radius:13px;padding:16px;background:#f9fcf8;cursor:pointer;font:inherit;transition:border-color .15s,transform .15s}.dashboard-tile:hover,.dashboard-tile:focus{border-color:#24834b;outline:2px solid #d9efdf;transform:translateY(-1px)}.dashboard-tile strong{display:block;color:#14532d;margin-bottom:4px}.dashboard-tile span{font-size:13px;color:#617268}.learning-view{margin-top:18px}.learning-view h3{color:#14532d;margin:8px 0}.learning-list{padding:14px;background:#f6faf5;border:1px solid #e2ebe2;border-radius:12px;margin:10px 0}.learning-list p{margin:5px 0}.learning-back{margin-top:12px}
     .student-message{font-size:13px;color:#b42318;min-height:18px;margin-top:10px}.student-close{float:right;border:0;background:none;font-size:26px;cursor:pointer;color:#617268}
     @media(max-width:560px){.student-form,.dashboard-links{grid-template-columns:1fr}.student-field.full{grid-column:auto}.student-panel{padding:21px}}
 
@@ -203,13 +203,16 @@
         <div class="login-mark">🌱</div><h2 id="dashboardGreeting">Welcome to AgriScholar Hub</h2><p>Your student account is ready.</p>
         <div class="student-email" id="dashboardProfileSummary"></div>
         <div id="asrbDashboardPreference" class="student-message" hidden></div>
-        <div class="dashboard-links">
-          <div class="dashboard-tile"><strong>📚 Free Learning Corner</strong><span>Concepts, formulas, MCQs and solved numericals.</span></div>
-          <div class="dashboard-tile"><strong>📝 Mock Test Centre</strong><span>Practice for semester and competitive examinations.</span></div>
-          <div class="dashboard-tile"><strong>⭐ Premium Learning</strong><span>Explore advanced practice resources.</span></div>
-          <div class="dashboard-tile"><strong>📈 My Performance</strong><span>Your test history and progress will appear here.</span></div>
+        <div id="dashboardHome">
+          <div class="dashboard-links">
+            <button class="dashboard-tile" type="button" data-section="free"><strong>📚 Free Learning Corner</strong><span>Concepts, formulas, MCQs and solved numericals.</span></button>
+            <button class="dashboard-tile" type="button" data-section="tests"><strong>📝 Mock Test Centre</strong><span>Practice for semester and competitive examinations.</span></button>
+            <button class="dashboard-tile" type="button" data-section="premium"><strong>⭐ Premium Learning</strong><span>Explore advanced practice resources.</span></button>
+            <button class="dashboard-tile" type="button" data-section="performance"><strong>📈 My Performance</strong><span>Your test history and progress will appear here.</span></button>
+          </div>
+          <div class="student-actions"><button class="btn light" id="editProfileBtn" type="button">Edit Profile</button><button class="btn" id="dashboardSignOutBtn" type="button">Sign out</button></div>
         </div>
-        <div class="student-actions"><button class="btn light" id="editProfileBtn" type="button">Edit Profile</button><button class="btn" id="dashboardSignOutBtn" type="button">Sign out</button></div>
+        <div id="dashboardSectionView" class="learning-view" hidden aria-live="polite"><h3 id="sectionHeading"></h3><div id="sectionContent"></div><button class="btn light learning-back" id="backToDashboardBtn" type="button">← Back to Dashboard</button></div>
       </div>
     </section>
   </div>
@@ -264,6 +267,14 @@
     document.getElementById('signOutBtn').addEventListener('click',async()=>{try{await auth.signOut();closeLogin();closeStudentModal();setLoginStatus('You have signed out.');}catch(error){setLoginStatus(authErrorMessage(error),'error');}});
     document.getElementById('dashboardSignOutBtn').addEventListener('click',async()=>{try{await auth.signOut();closeStudentModal();}catch(error){document.getElementById('registrationMessage').textContent=authErrorMessage(error);}});
     document.getElementById('editProfileBtn').addEventListener('click',()=>showRegistration(currentStudent, currentStudent?.profileData || {}));
+    const dashboardSections={
+      free:{title:'Free Learning Corner',html:'<div class="learning-list"><strong>Free study resources</strong><p>Concept notes, formula sheets, MCQs and solved numericals will be organised here by subject.</p><p><em>Study materials are being added. Please check back soon.</em></p></div>'},
+      tests:{title:'Mock Test Centre',html:'<div class="learning-list"><strong>Practice tests</strong><p>Subject-wise quizzes and competitive-exam mock tests will be available here.</p><p><em>Mock tests are being prepared and will be published soon.</em></p></div>'},
+      premium:{title:'Premium Learning',html:'<div class="learning-list"><strong>Advanced learning resources</strong><p>Premium practice packs and specialised learning resources will be listed here.</p><p><em>Premium resources are not yet published.</em></p></div>'},
+      performance:{title:'My Performance',html:'<div class="learning-list"><strong>Your learning progress</strong><p>Your completed tests, scores and progress summaries will appear here after you start attempting tests.</p><p><em>No test attempts are recorded yet.</em></p></div>'}
+    };
+    document.querySelectorAll('[data-section]').forEach(button=>button.addEventListener('click',()=>{const item=dashboardSections[button.dataset.section];if(!item)return;document.getElementById('dashboardHome').hidden=true;document.getElementById('dashboardSectionView').hidden=false;document.getElementById('sectionHeading').textContent=item.title;document.getElementById('sectionContent').innerHTML=item.html;}));
+    document.getElementById('backToDashboardBtn').addEventListener('click',()=>{document.getElementById('dashboardSectionView').hidden=true;document.getElementById('dashboardHome').hidden=false;});
 
     auth.onAuthStateChanged(async user=>{
       const signedIn=!!user;
