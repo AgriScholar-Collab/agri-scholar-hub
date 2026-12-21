@@ -201,7 +201,6 @@
       </div>
       <div id="dashboardView" hidden>
         <div class="login-mark">🌱</div><h2 id="dashboardGreeting">Welcome to AgriScholar Hub</h2><p>Your student account is ready.</p>
-        <div class="student-email" id="dashboardProfileSummary"></div>
         <div id="asrbDashboardPreference" class="student-message" hidden></div>
         <div class="dashboard-links">
           <div class="dashboard-tile"><strong>📚 Free Learning Corner</strong><span>Concepts, formulas, MCQs and solved numericals.</span></div>
@@ -322,7 +321,6 @@
       currentStudent={user,profileData:data};
       document.getElementById('registrationView').hidden=true;document.getElementById('dashboardView').hidden=false;
       document.getElementById('dashboardGreeting').textContent='Welcome, '+(data.fullName||user.displayName||'Student')+'!';
-      document.getElementById('dashboardProfileSummary').textContent=[data.collegeName,data.course,data.academicYear||data.department,user.email].filter(Boolean).join(' • ');
       const asrbNote=document.getElementById('asrbDashboardPreference');
       if(data.preparationInterest==='ASRB NET / ARS'){
         const choice=data.asrbDepartmentPreference||'All Departments';
